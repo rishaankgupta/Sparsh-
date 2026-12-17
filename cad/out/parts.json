@@ -1,0 +1,398 @@
+{
+ "key_a": {
+  "qty": 2,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. also used as digit 1"
+ },
+ "key_b": {
+  "qty": 2,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. also used as digit 2"
+ },
+ "key_c": {
+  "qty": 2,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. also used as digit 3"
+ },
+ "key_d": {
+  "qty": 2,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. also used as digit 4"
+ },
+ "key_e": {
+  "qty": 2,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. also used as digit 5"
+ },
+ "key_f": {
+  "qty": 2,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. also used as digit 6"
+ },
+ "key_g": {
+  "qty": 2,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. also used as digit 7"
+ },
+ "key_h": {
+  "qty": 2,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. also used as digit 8"
+ },
+ "key_i": {
+  "qty": 2,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. also used as digit 9"
+ },
+ "key_j": {
+  "qty": 2,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. also used as digit 0"
+ },
+ "key_k": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_l": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_m": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_n": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_o": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_p": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_q": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_r": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_s": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_t": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_u": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_v": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_w": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_x": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_y": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "key_z": {
+  "qty": 1,
+  "volume_cm3": 0.7,
+  "grams_petg": 0.9,
+  "size_mm": [
+   12.0,
+   16.0,
+   4.9
+  ],
+  "note": "top up. "
+ },
+ "number_sign_tile": {
+  "qty": 10,
+  "volume_cm3": 0.34,
+  "grams_petg": 0.4,
+  "size_mm": [
+   5.2,
+   11.0,
+   7.8
+  ],
+  "note": "top up"
+ },
+ "practice_cap": {
+  "qty": 6,
+  "volume_cm3": 0.29,
+  "grams_petg": 0.4,
+  "size_mm": [
+   13.5,
+   13.5,
+   4.7
+  ],
+  "note": "top up"
+ },
+ "check_cap": {
+  "qty": 1,
+  "volume_cm3": 1.45,
+  "grams_petg": 1.8,
+  "size_mm": [
+   22.5,
+   22.5,
+   5.0
+  ],
+  "note": "top up"
+ },
+ "slide_knob": {
+  "qty": 2,
+  "volume_cm3": 0.13,
+  "grams_petg": 0.2,
+  "size_mm": [
+   7.0,
+   5.0,
+   4.5
+  ],
+  "note": "top up"
+ },
+ "battery_cover": {
+  "qty": 1,
+  "volume_cm3": 4.59,
+  "grams_petg": 5.8,
+  "size_mm": [
+   83.2,
+   46.4,
+   1.2
+  ],
+  "note": "flat"
+ },
+ "splice_bar": {
+  "qty": 2,
+  "volume_cm3": 1.41,
+  "grams_petg": 1.8,
+  "size_mm": [
+   30.0,
+   12.0,
+   4.0
+  ],
+  "note": "flat"
+ },
+ "top_plate_left": {
+  "qty": 1,
+  "volume_cm3": 69.75,
+  "grams_petg": 88.6,
+  "size_mm": [
+   154.2,
+   156.6,
+   10.7
+  ],
+  "note": "FACE DOWN (as exported)"
+ },
+ "top_plate_right": {
+  "qty": 1,
+  "volume_cm3": 65.54,
+  "grams_petg": 83.2,
+  "size_mm": [
+   118.4,
+   156.6,
+   10.7
+  ],
+  "note": "FACE DOWN (as exported)"
+ },
+ "shell_left": {
+  "qty": 1,
+  "volume_cm3": 41.9,
+  "grams_petg": 53.2,
+  "size_mm": [
+   120.0,
+   161.0,
+   12.5
+  ],
+  "note": "floor down"
+ },
+ "shell_right": {
+  "qty": 1,
+  "volume_cm3": 50.91,
+  "grams_petg": 64.7,
+  "size_mm": [
+   157.0,
+   161.0,
+   12.5
+  ],
+  "note": "floor down"
+ }
+}
