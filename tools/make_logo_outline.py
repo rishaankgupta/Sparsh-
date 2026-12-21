@@ -4,7 +4,7 @@ Turns the "Sparsh" wordmark into clean 2D outlines for the CAD (cad/logo_outline
 
 Only needed if you change the logo text or font:
     pip install matplotlib shapely
-    python cad/tools/make_logo_outline.py
+    python tools/make_logo_outline.py
 
 The font is Nunito ExtraBold (SIL Open Font License, see cad/fonts/OFL.txt). Its
 glyphs have small self-overlaps, which make invalid CAD faces; shapely removes them.
@@ -18,9 +18,9 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CAD = os.path.dirname(HERE)
+CAD = os.path.join(os.path.dirname(HERE), "cad")
 FONT = os.path.join(CAD, "fonts", "Nunito-ExtraBold.ttf")
-TEXT, SIZE = "Sparsh", 11.0          # font size in mm (cap height about 7.9 mm)
+TEXT, SIZE = "Sparsh", 12.9          # font size in mm (v2.2: +17% over 11.0; word ~41 mm wide)
 
 
 def main():

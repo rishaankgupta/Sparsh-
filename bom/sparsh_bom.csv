@@ -1,0 +1,21 @@
+item_id,category,part,specification,qty_per_board,unit_price_inr_low,unit_price_inr_high,price_status,source,notes
+E01,Electronics,Raspberry Pi Pico,"RP2040 board, 51 x 21 mm, castellated",1,455,455,listed price,https://robocraze.com/products/raspberry-pi-pico,"Brain; 26 GPIO, 25 used"
+E02,Electronics,DFPlayer Mini,"MP3 player module, 20 x 20 mm",1,120,200,estimate,,Plays the voice clips from the microSD card
+E03,Electronics,microSD card,8-32 GB,1,200,300,estimate,,Holds the voice clips; any language can be loaded
+E04,Electronics,Amplifier module,"PAM8302, 2.5 W mono class D, 2.0-5.5 V",1,80,150,estimate,https://www.mouser.com/datasheet/2/115/PAM8302A-247351.pdf,Drives the speaker; set its trim pot for a 0.5 W speaker
+E05,Electronics,Speaker,"28 mm, 8 ohm, 0.5-1 W, 4-5.2 mm thick",1,55,110,estimate,https://robocraze.com/products/0-5w-speaker,A 0.5 W speaker is listed at Rs 55; the 28 mm size is not confirmed
+E06,Electronics,Headphone jack,"PJ-307, 5-pin, two switch contacts",1,10,25,estimate,https://cdn.hackaday.io/files/1813827760247488/JW-PJ-307-5_35mm-stereo-pcb-socket.pdf,Plug opens both contacts; the 3-pin PJ-307N3 will not work
+E07,Switches,Tactile switch,"6 x 6 x 4.3 mm, 260 gf, through-hole",37,3.3,3.9,listed price,robu.in (6 x 6 x 4.3 mm tact switch listings),36 keys + CHECK; buy the 260 gf type
+E08,Switches,Right-angle tactile switch,"3.5 x 6 mm family, at most 4.3 mm tall (e.g. SHOUHAN TS365ZJ)",2,6.49,6.49,listed price,https://evelta.com/tactile-switch-2-pin-spst-right-angle-6-0x3-6x5-0-mm-ts365zj/,Volume buttons; measure height before ordering many
+E09,Switches,Self-locking push switch,"5.8 x 5.8 mm, 7.3 mm tall (PB-22E60 type)",12,5,15,estimate,https://cdn.icstop.com/upload/pdfs/e4/38/e438e7887fdfa5bd7d12a16f96e0c1af.pdf,6 fitted + 6 spares (rated 10000 cycles)
+E10,Switches,Slide switch 2-position,"SS12D00, 2 mm lever (G2)",2,10.1,10.1,listed price,https://sharvielectronics.com/product/ss-12d00-mini-spdt-slide-switch-vertical-pcb-mountable/,Power and mode; Rs 8.56 + 18% GST
+E11,Switches,Slide switch 3-position,"SS13D07 type, 2 mm lever",1,4,4,listed price,https://www.hnhcart.com/collections/slide-toggle-switch,Practice set; minimum order 4
+E12,Power,Charger module,"TP4056 USB-C with protection, about 28 x 17 mm",1,24,24,listed price,https://techtonions.com/product/tp4056-c-type-charger-module,Change RPROG to 2.4 kohm (0.5 A); NTC on the TEMP pin
+E13,Power,LiPo cell,"504060, 3.7 V, about 1400 mAh, 62 x 40 x 5 mm, protection board, BIS IS 16046",1,289,450,estimate,https://www.fpbattery.com/wp-content/uploads/2024/04/fpbattery-504060-3.7V-1400mAh-Lithium-Polymer-Battery-Specification.pdf,A 1500 mAh protected LiPo was listed at Rs 289 on Robu; this exact size was not found
+E14,Power,NTC thermistor,"10 kohm, on the cell",1,5,15,estimate,,For the charger's 0-45 C cut-off
+E15,Electronics,Small parts,"39 diodes, 2 MOSFETs, resistors, capacitors, bulk capacitor",1,80,180,estimate,,Key matrix diodes; power and audio rail switches
+E16,PCB,Circuit boards,"letters, digits, practice, controls + jack board (2-layer)",1,300,700,estimate,,Per set at about 10 sets; not designed yet
+M01,Mechanical,Printed parts (PETG),"all printed parts; 0.41 kg if solid, about 0.25 kg with infill",1,260,430,derived from listed price,https://rees52.com/products/creality-cr-petg-3d-printer-filament-1-75mm-high-strength-smooth-finish-1kg-spool-for-precision-printing-black-rs6762,Rs 888/kg + 18% GST = Rs 1048/kg
+M02,Mechanical,Screws,M2 x 10 self-tapping,30,2,4,estimate,,From below into the top sheet
+M03,Mechanical,Rubber feet,"10 mm, adhesive",4,5,10,estimate,,
+M04,Mechanical,Consumables,"foam tape, wires, connectors, heat-shrink",1,50,120,estimate,,

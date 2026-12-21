@@ -6,7 +6,7 @@ later version changed something.
 
 How to read it:
 - **Verified** means I checked a datasheet, listing or standard, or computed it in
-  `stress_tests.py` (in this folder; run `python stress_tests.py`).
+  `tests/stress_tests.py` (run `python tests/stress_tests.py` from the repository root).
 - **Assumed** means my estimate. It must be measured on a real part or prototype.
 - **I don't know** means I could not find a reliable answer.
 - The "reviewer" sections are my simulation of how those people would react. They are not
@@ -44,7 +44,7 @@ How to read it:
   - It stands 0.8 mm out of the edge, plus the 0.5 mm mark, and is still 0.4 mm out when
     fully pressed, so a finger never needs to push on the wall.
 - **Pico or ESP32:** the Pico, for pins, battery and sleep current. The full reasons are
-  in the README ("Why a Raspberry Pi Pico and not an ESP32"). In short:
+  in docs/ENGINEERING_NOTES.md ("Why a Raspberry Pi Pico and not an ESP32"). In short:
   - Sparsh needs 25 pins. On common ESP32 boards several pins are reserved or input-only,
     and five affect booting.
   - Cheap ESP32 boards use an AMS1117 regulator. It can't regulate from a LiPo and draws
@@ -61,7 +61,7 @@ How to read it:
   inside the corner. It now has a real 6 mm cut corner at the dot-1 corner, the same shape
   as the keys and the board, and the separate triangle is gone.
 - **Logo:** "Sparsh" raised 0.5 mm in the top-left corner, above the letter keys, with
-  the name in Braille under it. Details are in the README ("The logo").
+  the name in Braille under it. Details are in docs/ENGINEERING_NOTES.md ("The logo").
   - The font is Nunito ExtraBold, under the SIL Open Font License, so it's free to use.
   - The Braille uses only the 26 letters the board teaches: no capital sign, no
     contractions.
@@ -89,7 +89,7 @@ How to read it:
   amplifier, near the key-scanning wires. Keep them twisted. On the circuit board, put
   the DFPlayer near the jack.
 - **R7. Assembly.** The volume caps need a strip of tape over their holes while the case
-  is turned over and closed (README, "Assembly").
+  is turned over and closed (docs/ENGINEERING_NOTES.md, "Assembly").
 
 ### Results of the checks (v2.1)
 
@@ -126,7 +126,7 @@ How to read it:
 
 ### Parts chosen
 
-Full list with links and prices: README, "Bought parts".
+Full list with links and prices: docs/ENGINEERING_NOTES.md, "Bought parts".
 - **Raspberry Pi Pico:** 26 GPIO pins, of which Sparsh needs 24 (stress test 7). It runs
   straight off the LiPo and draws 0.8 mA asleep (datasheet).
 - **DFPlayer Mini** for the voice, with a 28 mm 8 ohm speaker.
@@ -196,7 +196,7 @@ Full list with links and prices: README, "Bought parts".
   until it is printed.
 - **W5. Bought parts vary between sellers.** "5.8 mm" latching switches are sold from 7.3
   to 10.3 mm tall, and only 7.3 mm fits. Speakers are 4-5.2 mm thick. Slide-switch clones
-  vary. Measure before printing (README, "Still to measure").
+  vary. Measure before printing (docs/ENGINEERING_NOTES.md, "Still to measure").
 - **W6 (v2.1: decided, option b). How digits are practised** in the single practice cell was not decided: number
   sign first and then the digit, or the digit's pattern alone. The switch-life estimate
   assumes the child forms the number sign too, which is the worse case.
@@ -485,7 +485,7 @@ microcontroller choice. The clash check covers parts at rest, not keys and caps 
 ## 4. Still unknown (must be measured, tested or decided)
 
 1. The real parts you buy: latching switch, tactile switches, side switches, slide
-   switches, jack, speaker, charger and battery sizes (README, "Still to measure").
+   switches, jack, speaker, charger and battery sizes (docs/ENGINEERING_NOTES.md, "Still to measure").
 2. Whether printed dots pass the fingernail test, or the steel-ball option is needed (M7).
 3. How smooth the face-up top sheet comes out, and whether ironing helps (W4).
 4. Braille reading force for young children: test 160 gf and 260 gf switches (M3).

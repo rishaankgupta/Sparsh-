@@ -1,0 +1,8 @@
+*.stl binary
+*.pdf binary
+*.xlsx binary
+*.png binary
+*.ttf binary
+*.step -diff linguist-generated
+cad/out/** linguist-generated
+application_package/** linguist-generated

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Preview images of the Sparsh v2.1 CAD (reads out/stl, out/ref, out/assembly.json,
+Preview images of the Sparsh v2.2 CAD (reads out/stl, out/ref, out/assembly.json,
 out/sections.json and out/parts.json). A small numpy z-buffer renderer, so it needs only
 numpy + matplotlib.
 
@@ -193,7 +193,7 @@ def fig_assembled(tris, cols):
     ax = fig.add_axes([0, 0, 1, 0.904])
     ax.imshow(img)
     ax.axis("off")
-    fig.text(0.015, 0.975, "Sparsh v2.1 CAD: assembled board", fontsize=24, fontweight="bold",
+    fig.text(0.015, 0.975, "Sparsh v2.2 CAD: assembled board", fontsize=24, fontweight="bold",
              va="top")
     fig.text(0.015, 0.94, "277 x 161 mm, 12.5 mm thick (14.2 mm to the tops of the key dots). "
              "Orange = the 10 number signs, dark blue = the logo; both are printed on the top "
@@ -210,7 +210,7 @@ def fig_exploded(tris, cols):
     ax = fig.add_axes([0, 0, 1, 0.893])
     ax.imshow(img)
     ax.axis("off")
-    fig.text(0.015, 0.975, "Sparsh v2.1 CAD: exploded view (bottom to top)", fontsize=24,
+    fig.text(0.015, 0.975, "Sparsh v2.2 CAD: exploded view (bottom to top)", fontsize=24,
              fontweight="bold", va="top")
     fig.text(0.015, 0.94, "Bottom case -> battery, speaker, charger, amplifier, headphone jack "
              "-> circuit boards (green) with switches and modules -> frame (tan, rests on the "
@@ -227,7 +227,7 @@ def fig_sections():
     order = ["sheet", "frame", "shell", "key", "cap", "check", "vol", "slider", "pcb",
              "switch_body", "actuator", "module", "battery", "speaker", "splice"]
     fig = plt.figure(figsize=(20, 23.5), dpi=100)
-    fig.text(0.015, 0.99, "Sparsh v2.1 CAD: cross-sections (real geometry, cut from the CAD model)",
+    fig.text(0.015, 0.99, "Sparsh v2.2 CAD: cross-sections (real geometry, cut from the CAD model)",
              fontsize=22, fontweight="bold", va="top")
     fig.text(0.015, 0.974, "All sizes in mm. Horizontal: position along the board; vertical: "
              "height above the table.", fontsize=13, color="#444", va="top")
@@ -370,7 +370,7 @@ def fig_controls_guide():
     ax.set_xlim(0, W)
     ax.set_ylim(H, 0)
     ax.axis("off")
-    fig.text(0.012, 0.99, "Sparsh v2.1: the controls, and how a child uses them", fontsize=24,
+    fig.text(0.012, 0.99, "Sparsh v2.2: the controls, and how a child uses them", fontsize=24,
              fontweight="bold", va="top")
     fig.text(0.012, 0.967, "Rendered from the CAD. Orange = number signs (dots printed on the "
              "board), dark blue = the logo. Pink = sliders, purple = volume buttons, green = "
@@ -496,7 +496,7 @@ def fig_inside_guide():
     ax.set_xlim(0, W)
     ax.set_ylim(H, 0)
     ax.axis("off")
-    fig.text(0.012, 0.99, "Sparsh v2.1: inside the case (top sheet, frame and keys taken off)",
+    fig.text(0.012, 0.99, "Sparsh v2.2: inside the case (top sheet, frame and keys taken off)",
              fontsize=24, fontweight="bold", va="top")
     fig.text(0.012, 0.962, "Green = circuit boards, dark blue = bought modules, grey = "
              "switches. Bought parts are drawn as blocks with their datasheet sizes.",

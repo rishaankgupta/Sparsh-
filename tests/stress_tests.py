@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Sparsh v2.1 stress tests: the numbers behind DESIGN_REVIEW.md.
+Sparsh stress tests: the numbers behind docs/DESIGN_REVIEW.md.
 
 Reads every size straight from ../cad/sparsh_cad.py (CadQuery is not needed for this),
 so the tests always match the CAD. Each input is DS (datasheet), ASSUMED or CHOSEN.
-Exit code 1 if any hard check fails.     Run: python stress_tests.py
+Exit code 1 if any hard check fails.     Run: python tests/stress_tests.py
 """
 import math
 import os

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sparsh v2.1: parametric CAD for every 3D-printed part (CadQuery 2.8).
+Sparsh v2.2: parametric CAD for every 3D-printed part (CadQuery 2.8).
 
     python sparsh_cad.py           -> out/stl, out/step, out/ref, out/*.json
     python sparsh_cad.py --small   -> only the small parts (fast)

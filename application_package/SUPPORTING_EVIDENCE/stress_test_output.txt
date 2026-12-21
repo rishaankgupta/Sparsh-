@@ -1,0 +1,138 @@
+
+==============================================================================
+1. HEIGHT STACK-UP (mm above the table, from the CAD constants)
+==============================================================================
+  board surface 12.5, sheet 9.5-12.5, frame web 8.5-9.5, circuit boards 2.9-4.5
+  PASS  case thickness 12.5 mm is within the 10-15 mm target
+  PASS  tallest key dot at 14.2 mm
+  PASS  1.3 mm under the boards for trimmed through-hole pins (need >= 1.2)
+  PASS  key flange 0.85 mm thick (prints as >= 4 layers)
+  PASS  key rests on the switch actuator
+  practice dot: released top 13.5, latched top 12.5 (flush), full press 11.6
+  PASS  cap ceiling clears the switch body at full travel by 0.40 (nominal; worst case with DS tolerances ~0.0)
+  PASS  cap top skin above the stem 1.7 mm
+  PASS  slider cap lands on the switch frame after 0.3 mm (a hard press doesn't bend the lever)
+  PASS  slide lever goes 1.7 mm into the cap socket
+  PASS  battery: 0.9 mm above the cell (10% swelling allowance = 0.5)
+  PASS  speaker cup clears the floor
+  PASS  USB-C top 5.8 is under the frame web 8.5
+  PASS  Pico top 8.7 below the sheet
+  PASS  DFPlayer top 8.1 below the sheet
+  PASS  amplifier module top 4.9 under the frame web
+  PASS  side switch top 8.8 below the sheet (4.3 mm body, DS)
+  PASS  volume button: 0.8 mm proud of the edge (+0.5 mm mark), still 0.40 mm proud when fully pressed
+  PASS  volume button can't fall out: its flange overlaps the wall by 1.3 mm at each end
+  PASS  the cap face covers the switch plunger even if the real plunger sits 0.8 mm higher or lower (cap z 5.0-9.0)
+  PASS  jack collar ends flush with the right edge
+  PASS  jack top 8.6: the frame web above it holds it down with 0.2 mm play (0.7 mm of web left)
+
+==============================================================================
+2. SCREWS (M2 x 10 self-tapping, from below)
+==============================================================================
+  head seat 1.5, tip 11.5, pilot ends 11.7
+  PASS  thread engagement in the sheet 2.0 mm (about 1 x diameter)
+  PASS  0.8 mm of sheet left above each pilot hole (no bump on the surface)
+  PASS  screw tip stops inside its pilot hole
+  pull-out per screw ~94 N (ASSUMED strength), 30 screws -> ~2.8 kN to rip the sheet off
+
+==============================================================================
+3. SHEET FLEX UNDER A HAND (plate formulas, pessimistic, E PETG = 1500 MPa ASSUMED)
+==============================================================================
+  PASS  battery lid (66 x 43 span), 20 N: 0.11 mm vs 0.40 mm gap to a 10%-swollen cell
+  PASS  battery lid (66 x 43 span), 50 N: 0.28 mm vs 0.40 mm gap to a 10%-swollen cell
+  PASS  back strip behind the sliders (27 mm span), 50 N: 0.15 mm
+  PASS  strip between digits and letters (19 mm span), 50 N: 0.08 mm
+  key areas: the frame rests on the boards between every key (spans < 8 mm): negligible
+  old v1/v1.1 battery area for comparison (2 mm skin, 89 x 51 mm, edges only): 1.6 mm at 50 N  <- the flaw this version fixes
+
+==============================================================================
+4. SMALL-PART STRENGTH (ASSUMED printed PETG shear strength 10-20 MPa)
+==============================================================================
+  PASS  headphone plug push (20 N, ASSUMED) on the frame's tab behind the jack: 5.6 MPa bending at its root (limit 10 MPa across printed layers, ASSUMED)
+  one dome (base 1.5 mm) shears off at 18-35 N; a fingernail flick is ASSUMED at 5-20 N -> test on the first print
+  key flange: ~442 N before it shears (top/bottom edges only)
+  6x6 tact switch stop strength 3 kgf ~29 N for 15 s (DS); a fingertip press is ASSUMED 2-15 N
+  WARN  side volume switches: a hard push goes straight into the switch, and I found no end-stop strength for the 3.5 x 6 mm right-angle type -> push-test the first board
+
+==============================================================================
+5. SWITCH LIFE
+==============================================================================
+  WARN  practice dot 1: 2.0 presses per character, 30 characters/day (ASSUMED) -> a 10,000-cycle switch (DS) lasts ~164 school days
+  WARN  practice dot 1: 2.0 presses per character, 60 characters/day (ASSUMED) -> a 10,000-cycle switch (DS) lasts ~82 school days
+  -> no long-life latching switch fits: C&K PVB6 EE (>= 100,000 cycles, DS) is 12.5 mm tall. Mitigation: 6 spare switches per board; the practice board is small and separate.
+  key switches (6x6, 260 gf): 60,000-500,000 cycles (DS) -> years at 50 presses/day
+
+==============================================================================
+6. BATTERY LIFE (Pico DS: 0.8 mA dormant; DFPlayer DS: 20 mA standby; PAM8302A DS: 4 mA quiescent; rest ASSUMED)
+==============================================================================
+  in use, speaking 15% of the time: 56 mA -> 14.4 h
+  in use, speaking 30% of the time: 75 mA -> 10.7 h
+  PASS  asleep (DFPlayer powered off): 0.82 mA -> 41 days
+  without cutting the DFPlayer's power in sleep: 1.6 days -> the DFPlayer power switch is required
+  charging: the cell spec allows 0.5 C max (DS) -> set the TP4056 module to 0.5 A (RPROG 2.4 kohm), charge only at 0-45 C (DS)
+
+==============================================================================
+7. MICROCONTROLLER PINS (Raspberry Pi Pico: 26 GPIO, 3 of them ADC)
+==============================================================================
+  PASS  matrix has 42 positions for 39 buttons
+  13  key matrix 6 x 7 (39 of 42 positions)
+   6  practice dots (direct)
+   1  mode + set sliders (resistor ladder, 1 ADC)
+   1  DFPlayer TX
+   1  DFPlayer BUSY
+   1  DFPlayer + amplifier power switch
+   1  charger CHRG status
+   1  headphone plug detect (caps the volume)
+  PASS  25 GPIO used of 26 (battery voltage uses the Pico's internal VSYS/3 input, no pin)
+  power slider switches a P-MOSFET gate (the slide switch is rated 0.3 A, DS), not the battery current
+  the speaker mute needs no pin: the jack's own contact cuts the amplifier's input
+  WARN  headphone level is not measured: series resistors in the headphone lines plus a firmware volume cap; children's headphones are commonly limited to 85 dB -> measure on the first board
+
+==============================================================================
+8. BRAILLE TABLE AND PRACTICE LOGIC
+==============================================================================
+  PASS  26 different letter patterns
+  PASS  number sign is not a letter
+  mirror pairs needing a special hint: d/f, e/i, h/j, r/w
+  PASS  the 2-correction rule always ends at the target (26 patterns x 63 answers; the 10 digits reuse the a-j patterns). This checks the rule, not firmware: none exists yet
+  PASS  no spoken reply has more than 2 corrections
+  digits are practised as the a-j pattern alone (the board asked for a digit); in digits mode the board sometimes asks for the number sign itself
+  PASS  logo Braille "sparsh" uses only the 26 letters the board teaches (uncontracted, no capital sign)
+  PASS  logo raised 0.5 mm: lower than the working marks (0.6) and the dots (0.7), so it stays quiet under the fingers
+  PASS  logo Braille cell spacing 6.2 mm (standard range about 6.0-7.6)
+
+==============================================================================
+9. LAYOUT AND SIZE
+==============================================================================
+  PASS  each number sign is 7.4 mm from its own key's dots and 12.8 mm from the key before it
+  board 277.0 x 161.0 x 12.5 mm
+
+==============================================================================
+10. PRINT FILES (reads ../cad/out: clash report, part sizes, support-free check)
+==============================================================================
+  PASS  no overlapping parts at rest (0 found)
+  PASS  no collisions while keys/caps are pressed and sliders moved (0 found)
+  180 x 180 bed: largest part 161 mm -> fits = True
+  220 x 220 bed: largest part 161 mm -> fits = True
+  256 x 256 bed: largest part 161 mm -> fits = True
+  PASS  every part fits a 180 x 180 mm bed (largest 161 mm)
+  PASS  check_cap            no supports needed (widest bridge 3.8 mm, 82 down-facing triangles)
+  PASS  frame_left           no supports needed (widest bridge 0.0 mm, 0 down-facing triangles)
+  PASS  frame_right          no supports needed (widest bridge 0.0 mm, 0 down-facing triangles)
+  PASS  key_a                no supports needed (widest bridge 3.8 mm, 82 down-facing triangles)
+  PASS  key_q                no supports needed (widest bridge 3.8 mm, 82 down-facing triangles)
+  PASS  practice_cap         no supports needed (widest bridge 8.8 mm, 82 down-facing triangles)
+  PASS  shell_left           no supports needed (widest bridge 10.2 mm, 3152 down-facing triangles)
+  PASS  shell_right          no supports needed (widest bridge 10.2 mm, 3988 down-facing triangles)
+  PASS  slider_cap           no supports needed (widest bridge 1.8 mm, 2 down-facing triangles)
+  PASS  splice_bar           no supports needed (widest bridge 1.8 mm, 164 down-facing triangles)
+  PASS  top_sheet_left       no supports needed (widest bridge 1.8 mm, 1476 down-facing triangles)
+  PASS  top_sheet_right      no supports needed (widest bridge 1.8 mm, 984 down-facing triangles)
+  PASS  volume_cap_louder    no supports needed (widest bridge 0.0 mm, 0 down-facing triangles)
+  PASS  volume_cap_quieter   no supports needed (widest bridge 0.0 mm, 0 down-facing triangles)
+  one-piece set (cad/out/onepiece): largest 277 x 161 mm -> needs a bed of about 280 x 165 mm or more
+  PASS  onepiece/frame       no supports needed (widest bridge 0.0 mm)
+  PASS  onepiece/shell       no supports needed (widest bridge 10.2 mm)
+  PASS  onepiece/top_sheet   no supports needed (widest bridge 1.8 mm)
+
+ALL HARD CHECKS PASSED, 4 warning(s)
