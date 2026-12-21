@@ -309,25 +309,25 @@
  },
  "volume_cap_quieter": {
   "qty": 1,
-  "volume_cm3": 0.35,
-  "grams_petg": 0.4,
+  "volume_cm3": 0.11,
+  "grams_petg": 0.1,
   "size_mm": [
-   11.0,
-   11.0,
-   5.7
+   4.0,
+   10.0,
+   4.1
   ],
-  "note": "top up"
+  "note": "flange down"
  },
  "volume_cap_louder": {
   "qty": 1,
-  "volume_cm3": 0.35,
-  "grams_petg": 0.4,
+  "volume_cm3": 0.11,
+  "grams_petg": 0.1,
   "size_mm": [
-   11.0,
-   11.0,
-   5.7
+   4.0,
+   10.0,
+   4.1
   ],
-  "note": "top up"
+  "note": "flange down"
  },
  "slider_cap": {
   "qty": 3,
@@ -353,8 +353,8 @@
  },
  "top_sheet_left": {
   "qty": 1,
-  "volume_cm3": 57.37,
-  "grams_petg": 72.9,
+  "volume_cm3": 57.45,
+  "grams_petg": 73.0,
   "size_mm": [
    154.2,
    156.6,
@@ -386,8 +386,8 @@
  },
  "top_sheet_right": {
   "qty": 1,
-  "volume_cm3": 48.04,
-  "grams_petg": 61.0,
+  "volume_cm3": 48.45,
+  "grams_petg": 61.5,
   "size_mm": [
    118.4,
    156.6,
@@ -397,19 +397,19 @@
  },
  "frame_right": {
   "qty": 1,
-  "volume_cm3": 37.74,
-  "grams_petg": 47.9,
+  "volume_cm3": 37.65,
+  "grams_petg": 47.8,
   "size_mm": [
    117.1,
    154.0,
-   6.8
+   7.7
   ],
   "note": "UPSIDE DOWN (as exported)"
  },
  "shell_right": {
   "qty": 1,
-  "volume_cm3": 45.59,
-  "grams_petg": 57.9,
+  "volume_cm3": 45.41,
+  "grams_petg": 57.7,
   "size_mm": [
    137.0,
    161.0,

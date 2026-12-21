@@ -1,8 +1,8 @@
 # Sparsh design review (December 2026)
 
 This is a deliberately harsh review of the design, updated for each version. Section 0 is
-the latest (v2). Sections 0b, 1 and 2 are the earlier reviews, with notes where v2
-changed something.
+the latest (v2.1). Sections 0a, 0b, 1 and 2 are the earlier reviews, with notes where a
+later version changed something.
 
 How to read it:
 - **Verified** means I checked a datasheet, listing or standard, or computed it in
@@ -15,7 +15,94 @@ How to read it:
 
 ---
 
-## 0. Update v2: number signs as plain dots, parts chosen, checks re-run
+## 0. Update v2.1 (latest): your answers, the jack back, side volume buttons, logo
+
+### What you asked, and what changed
+
+- **"Why left and right surfaces, why not one?"** The board is 277 x 161 mm, and most
+  printer beds are 180-256 mm, so the default files split the top sheet, frame and case
+  into halves. There is now also a one-piece set (`cad/out/onepiece/`) for beds of about
+  280 x 165 mm or more. Use it if you can: halves leave a hairline seam across the top
+  that a child can feel (between the h and i columns).
+- **The headphone jack is back, done properly.** It went in v2 because the old jack
+  (PJ-320A) has no switch contact, and the DFPlayer's own speaker output is bridged, so
+  plugging in could not silence the speaker. Now:
+  - a **5-pin PJ-307 jack** with two contacts that open when a plug goes in, and a
+    separate **PAM8302 amplifier** for the speaker;
+  - the DFPlayer's line outputs feed the jack. While no plug is in, one contact passes
+    the sound on to the amplifier, so plugging in cuts the speaker mechanically, with no
+    firmware involved;
+  - the other contact tells the Pico that headphones are in, so it can cap the volume;
+  - the jack sits in the right edge near the front (y = 34 mm), so the cable runs towards
+    the child, not across the keys. It sits on its own small board in a printed cradle.
+    The frame holds it down, and a tab on the frame behind it takes the push of the plug.
+- **Volume buttons moved to the right edge**, the USB-C side, where the wheel was. The
+  USB-C port now occupies the wheel's old spot, so the buttons are just in front of it:
+  quieter (raised bar) at y = 89 mm, louder (raised cross) at y = 100 mm.
+  - Each cap goes through the wall onto a right-angle tactile switch at the edge of the
+    practice board. A flange inside the wall stops it falling out (1.3 mm overlap).
+  - It stands 0.8 mm out of the edge, plus the 0.5 mm mark, and is still 0.4 mm out when
+    fully pressed, so a finger never needs to push on the wall.
+- **Pico or ESP32:** the Pico, for pins, battery and sleep current. The full reasons are
+  in the README ("Why a Raspberry Pi Pico and not an ESP32"). In short:
+  - Sparsh needs 25 pins. On common ESP32 boards several pins are reserved or input-only,
+    and five affect booting.
+  - Cheap ESP32 boards use an AMS1117 regulator. It can't regulate from a LiPo and draws
+    about 5 mA by itself, so a sleeping board would go flat in about a week instead of
+    41 days.
+  - Wi-Fi and Bluetooth are the ESP32's main advantage, and Sparsh doesn't use them.
+- **Practising digits: your choice, option (b).** I agree with it. The board says
+  "make 3" and accepts the c pattern. In digits mode it sometimes asks for the number sign
+  on its own, and its hints say that real Braille puts the number sign first.
+  - This removes W6.
+  - Switch life (W1) barely changes: about 82-164 school days for dot 1, because the
+    number sign has no dot 1.
+- **Practice-cell border:** you were right. It was a full rectangle with a small triangle
+  inside the corner. It now has a real 6 mm cut corner at the dot-1 corner, the same shape
+  as the keys and the board, and the separate triangle is gone.
+- **Logo:** "Sparsh" raised 0.5 mm in the top-left corner, above the letter keys, with
+  the name in Braille under it. Details are in the README ("The logo").
+  - The font is Nunito ExtraBold, under the SIL Open Font License, so it's free to use.
+  - The Braille uses only the 26 letters the board teaches: no capital sign, no
+    contractions.
+  - The logo is lower than every working mark, so it stays quiet under the fingers.
+  - An optional filament change at 3.0 mm prints every raised mark in a second colour.
+
+### New risks this version adds
+
+- **R1. A bag can press the side buttons.** Only CHECK wakes the board, so a pressed
+  volume button can't wake it. While the board is on, a bump changes the volume one step.
+- **R2. A hard push on a volume button goes straight into its switch.** I found no
+  end-stop strength for the 3.5 x 6 mm right-angle type (stress-test warning). Push-test
+  the first board.
+- **R3. Headphone loudness.** A DFPlayer line output can drive small earphones very loud.
+  The fix has three parts:
+  - series resistors in the headphone lines;
+  - a firmware volume cap when the plug-detect pin says headphones are in;
+  - a measurement on the first board. Children's headphones are commonly limited to
+    85 dB (stress-test warning).
+- **R4. Plug force.** A plug push (assumed 20 N) bends the frame's tab behind the jack by
+  5.6 MPa at its root, under my assumed 10 MPa limit across printed layers (computed).
+- **R5. Jack fit.** The collar must line up with its hole in the wall. The jack's body
+  height (6.0 mm) is my estimate, so measure the jack you buy.
+- **R6. Hum.** Audio wires run about 15 cm from the DFPlayer to the jack, then on to the
+  amplifier, near the key-scanning wires. Keep them twisted. On the circuit board, put
+  the DFPlayer near the jack.
+- **R7. Assembly.** The volume caps need a strip of tape over their holes while the case
+  is turned over and closed (README, "Assembly").
+
+### Results of the checks (v2.1)
+
+- **Every hard check passes, with 4 warnings:** dot-1 switch life (at 30 and at 60
+  characters a day), side-switch strength (R2) and headphone level (R3).
+- **CAD:** 0 overlapping parts at rest, and 0 collisions with every key, cap, slider and
+  volume button moved through its travel. Every part prints without supports, including
+  the one-piece set.
+- **Pins:** 25 of the Pico's 26 are used. The one new pin is the headphone plug detect.
+
+---
+
+## 0a. Update v2: number signs as plain dots, parts chosen, checks re-run
 
 ### Number signs are now plain dots printed on the top surface (your request)
 
@@ -62,12 +149,12 @@ Full list with links and prices: README, "Bought parts".
   be charged between 0 and 45 °C.
 - The DFPlayer draws 20 mA when idle, which would flatten a sleeping board in about
   1.6 days. The Pico now cuts the DFPlayer's power in sleep: 41 days asleep (computed).
-- **Headphone jack dropped. M4 is now deferred, not fixed.** The PJ-320A jack has no
+- **Headphone jack dropped (v2.1: back, see section 0). M4 was deferred.** The PJ-320A jack has no
   switch contact, and the DFPlayer's speaker output is bridged, so a jack can't simply
   silence the speaker. Doing it properly needs a separate amplifier with a shutdown pin
   (for example a PAM8302) and a switched jack.
 - **Volume is two buttons** (raised bar = quieter, raised cross = louder) instead of an
-  edge wheel. I found no drawing of any thumbwheel potentiometer, so its holder could not
+  edge wheel (v2.1: moved from the top to the right edge). I found no drawing of any thumbwheel potentiometer, so its holder could not
   be designed. The buttons reuse the key switch, need no hole in the edge, and still let
   a teacher turn ten boards down.
 - The charger moved to the right wall, so the USB-C port is on the right edge.
@@ -110,7 +197,7 @@ Full list with links and prices: README, "Bought parts".
 - **W5. Bought parts vary between sellers.** "5.8 mm" latching switches are sold from 7.3
   to 10.3 mm tall, and only 7.3 mm fits. Speakers are 4-5.2 mm thick. Slide-switch clones
   vary. Measure before printing (README, "Still to measure").
-- **W6. How digits are practised** in the single practice cell is not decided: number
+- **W6 (v2.1: decided, option b). How digits are practised** in the single practice cell was not decided: number
   sign first and then the digit, or the digit's pattern alone. The switch-life estimate
   assumes the child forms the number sign too, which is the worse case.
 - **W7. Cost is not known.** The parts with a price I could find come to about ₹1,100;
@@ -264,8 +351,9 @@ microcontroller choice. The clash check covers parts at rest, not keys and caps 
 
 **M4. Ten talking boards in one classroom is noise.**
 - **Change:** add a 3.5 mm headphone jack. The DFPlayer has line outputs for it.
-- *v2: deferred. The jack as drawn could not silence the speaker (section 0). Volume
+- *v2: deferred. The jack as drawn could not silence the speaker (section 0a). Volume
   buttons let a teacher turn boards down in the meantime.*
+- *v2.1: fixed with a switched 5-pin jack and a separate amplifier (section 0).*
 
 **M5. Battery life and flat batteries.** (Partly assumed, stress test 4)
 - A 1000-1500 mAh cell gives roughly 10-19 hours of use. Only the DFPlayer's 20 mA
@@ -372,35 +460,37 @@ microcontroller choice. The clash check covers parts at rest, not keys and caps 
 
 ---
 
-## 3. What changed, concept to v2
+## 3. What changed, concept to v2.1
 
-| Area | Concept | v2 |
+| Area | Concept | v2.1 |
 |---|---|---|
 | Footprint | 290 x 180 mm | 277 x 161 mm (8 mm padding, spacing unchanged) |
 | Thickness | about 30 mm | 12.5 mm case; tops of the key dots at 14.2 mm |
 | Learning keys | latching 8.5 mm switches | momentary 6 x 6 x 4.3 mm tactile switches, 260 gf |
 | Practice dots | latching 8.5 mm | latching 5.8 mm, 7.3 mm tall (PB-22E60 type); a raised dot is 1.0 mm proud |
+| Practice-cell border | none | raised border with the same cut corner as the keys and the board (dot 1) |
 | CHECK | tactile switch | same 6 x 6 mm switch, 20 mm dished cap |
 | Number sign | on each digit key | 4 dots printed on the top sheet (v1: separate tile; v1.1: pillars from the case) |
 | Structure | plate on walls | flat top sheet (printed face up) on a frame (printed upside down) that rests on the boards; screws from below |
 | Material | PLA | PETG for every printed part |
 | Battery | unspecified | BIS-registered LiPo 504060 with protection board, in a walled bay under the frame's slab; 0.5 A charging, 0-45 °C only |
-| Brain | not chosen | Raspberry Pi Pico (24 of 26 pins used) |
-| Printing | one 290 mm part | two halves (largest part 161 mm), or one piece on beds of 280 x 165 mm or more |
-| Audio | speaker | speaker only; headphone jack deferred |
+| Brain | not chosen | Raspberry Pi Pico (25 of 26 pins used) |
+| Printing | one 290 mm part | two halves (largest part 161 mm), or the one-piece set for beds of about 280 x 165 mm |
+| Audio | speaker | speaker on a PAM8302 amplifier, plus a switched 5-pin headphone jack in the right edge; plugging in silences the speaker |
 | Power | top slide switch | captive slider in the top row inside a raised ring, switching a MOSFET; sleep after 5 minutes |
-| Volume | top knob | two buttons: raised bar = quieter, raised cross = louder |
-| Feedback logic | full correction lists | at most 2 corrections, mirror hints, long CHECK press skips |
+| Volume | top knob | two buttons in the right edge: raised bar = quieter, raised cross = louder |
+| Logo | none | "Sparsh" raised 0.5 mm, with the name in Braille under it |
+| Feedback logic | full correction lists | at most 2 corrections, mirror hints, long CHECK press skips; digits accepted as their a-j pattern |
 
 ## 4. Still unknown (must be measured, tested or decided)
 
-1. The real parts you buy: latching switch, tactile switches, slide switches, speaker,
-   charger and battery sizes (README, "Still to measure").
+1. The real parts you buy: latching switch, tactile switches, side switches, slide
+   switches, jack, speaker, charger and battery sizes (README, "Still to measure").
 2. Whether printed dots pass the fingernail test, or the steel-ball option is needed (M7).
 3. How smooth the face-up top sheet comes out, and whether ironing helps (W4).
 4. Braille reading force for young children: test 160 gf and 260 gf switches (M3).
 5. Practice-dot switch life in real use (W1).
-6. The circuit-board layout (W2), its cost, and the total cost per board (W7).
-7. How digits are practised in the single cell (W6).
+6. Headphone loudness (R3) and the push strength of the side switches (R2).
+7. The circuit-board layout (W2), its cost, and the total cost per board (W7).
 8. Which Braille script the target schools teach first (M9).
-9. Your approval of the cut corner on the keys, the pop-up practice dots and CHECK.
+9. Your approval of the pop-up practice dots and CHECK. (The cut corner is approved.)
