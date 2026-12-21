@@ -1,8 +1,8 @@
 # Sparsh design review (December 2026)
 
-This is a deliberately harsh review of the concept as it stood after the key-piece photos,
-plus your two new requirements: a slightly smaller footprint and a 10-15 mm thick board
-with a thin rechargeable battery.
+This is a deliberately harsh review of the design, updated for each version. Section 0 is
+the latest (v2). Sections 0b, 1 and 2 are the earlier reviews, with notes where v2
+changed something.
 
 How to read it:
 - **Verified** means I checked a datasheet, listing or standard, or computed it in
@@ -15,7 +15,127 @@ How to read it:
 
 ---
 
-## 0. Update v1.1: number signs and controls
+## 0. Update v2: number signs as plain dots, parts chosen, checks re-run
+
+### Number signs are now plain dots printed on the top surface (your request)
+
+- You were right that the pillars were needless complexity. They came from one choice of
+  mine: a single top plate carried both the touch surface and all the structure under it
+  (ribs, towers, holders). That plate had to print face down, so nothing could be raised
+  on the touch side.
+- v2 splits it into two prints. Neither needs supports:
+  - a flat 3 mm **top sheet**, printed face up. Every touch mark is raised on its top:
+    the 10 number signs (4 dots each, the same size as the key dots), the ridge, the
+    practice-cell border, the power-slider ring and the slider position bars;
+  - a **frame**, printed upside down, carrying all the structure.
+- Removed: the 10 sign pillars, the 10 cut-outs in the digits board and the separate
+  battery cover.
+- Costs: one more large part to print (the frame halves, about 109 g if printed solid). The touch
+  surface is now the printer's last layer, which is rougher than a bed-side surface, so
+  it needs fine top layers, and perhaps ironing (untested).
+- Rejected again: printing the old ribbed plate face up (it needs supports under the
+  battery, speaker and module areas), and a top skin glued onto a frame (a glue joint
+  that can peel).
+
+### Parts chosen
+
+Full list with links and prices: README, "Bought parts".
+- **Raspberry Pi Pico:** 26 GPIO pins, of which Sparsh needs 24 (stress test 7). It runs
+  straight off the LiPo and draws 0.8 mA asleep (datasheet).
+- **DFPlayer Mini** for the voice, with a 28 mm 8 ohm speaker.
+- **6 x 6 x 4.3 mm tactile switches, 260 gf,** for the 36 keys, CHECK and both volume
+  buttons.
+- **5.8 mm latching switches, 7.3 mm tall** (PB-22E60 type) for the practice dots.
+- **SS12D00 and SS13D07 slide switches** with 2 mm levers.
+- **TP4056 USB-C charger module** with protection, and a **BIS-registered LiPo 504060**
+  (62 x 40 x 5 mm) with its own protection board.
+
+### Changes forced by the datasheets (I had guessed these before)
+
+- The latching switch's lock travel is 1.0 mm, not the 1.5 mm I had assumed, so a raised
+  practice dot stands 1.0 mm proud. Its body is 5.0 mm and the switch 7.3 mm tall, so the
+  practice board now sits at the same height as the other boards.
+- The slide switches are rated 0.3 A, so the power slider switches a P-MOSFET instead of
+  the battery current.
+- TP4056 modules charge at 1 A as sold, and the cell allows 0.5 C. Change the module's
+  RPROG resistor to 2.4 kohm (0.5 A), and wire an NTC to its TEMP pin: the cell may only
+  be charged between 0 and 45 °C.
+- The DFPlayer draws 20 mA when idle, which would flatten a sleeping board in about
+  1.6 days. The Pico now cuts the DFPlayer's power in sleep: 41 days asleep (computed).
+- **Headphone jack dropped. M4 is now deferred, not fixed.** The PJ-320A jack has no
+  switch contact, and the DFPlayer's speaker output is bridged, so a jack can't simply
+  silence the speaker. Doing it properly needs a separate amplifier with a shutdown pin
+  (for example a PAM8302) and a switched jack.
+- **Volume is two buttons** (raised bar = quieter, raised cross = louder) instead of an
+  edge wheel. I found no drawing of any thumbwheel potentiometer, so its holder could not
+  be designed. The buttons reuse the key switch, need no hole in the edge, and still let
+  a teacher turn ten boards down.
+- The charger moved to the right wall, so the USB-C port is on the right edge.
+
+### A flaw in my v1 and v1.1 designs, found while doing v2
+
+**N1. The plate over the battery was barely supported.** (Computed, stress test 3)
+- It was a 2 mm skin spanning about 89 x 51 mm, with about 1.2 mm to the battery cover.
+  A 50 N lean (assumed load) would bend it about 1.6 mm: enough to press on the cell.
+- v2: the bay walls carry the frame's slab. The span is now 66 x 43 mm, under the sheet
+  and slab together: 0.28 mm at 50 N, against a 0.40 mm gap to a cell that has swollen 10%.
+
+### Results of the checks (`stress_tests.py` and the CAD build)
+
+- **Every hard check passes.** The CAD finds 0 overlapping parts at rest, and 0 collisions
+  with every key, cap and slider moved through its full travel. Every part prints without
+  supports, and the largest is 161 mm long.
+- **From datasheets:** heights and travels of the switches, pin count (24 of 26), sleep
+  current, charge limits.
+- **Computed from assumed inputs (must be measured):** sheet flex, screw pull-out (about
+  94 N each), dome strength (18-35 N), battery life in use (11-15 hours).
+- **2 warnings,** both about W1 below.
+
+### Still weak in v2
+
+- **W1. The practice-dot switches wear out.** They are rated 10,000 cycles (datasheet).
+  Dot 1 is in 21 of the 26 letters, so at an assumed 30-60 characters a day it lasts
+  about 80-160 school days. The long-life C&K PVB6 (100,000 cycles) is 12.5 mm tall and
+  doesn't fit. Mitigation: 6 spare switches per board; they are through-hole parts on a
+  small separate board.
+- **W2. The circuit boards must fit the frame.** The frame rests flat on the boards, so
+  every part other than the switches and modules must sit inside a frame opening or on
+  the board's underside (at most 1.1 mm tall). The CAD has no notches for cable
+  connectors yet; they get added once the board layout exists.
+- **W3. Running while charging.** A TP4056 may not finish charging while the board is on
+  and drawing current. A load-sharing circuit (a diode and a P-MOSFET) fixes it; until
+  then, switch off to charge.
+- **W4. The touch surface** of the face-up sheet: I don't know how smooth it will be
+  until it is printed.
+- **W5. Bought parts vary between sellers.** "5.8 mm" latching switches are sold from 7.3
+  to 10.3 mm tall, and only 7.3 mm fits. Speakers are 4-5.2 mm thick. Slide-switch clones
+  vary. Measure before printing (README, "Still to measure").
+- **W6. How digits are practised** in the single practice cell is not decided: number
+  sign first and then the digit, or the digit's pattern alone. The switch-life estimate
+  assumes the child forms the number sign too, which is the worse case.
+- **W7. Cost is not known.** The parts with a price I could find come to about ₹1,100;
+  the battery, DFPlayer, speaker, latching switches, microSD card, the 4 circuit boards
+  and the small parts are unpriced.
+- Unchanged from before: dot strength (M7), reading force (M3), water (M10), which Braille
+  script schools teach first (M9) and the BIS toy rules (m6).
+
+### Simulated second look at v2 (my reasoning, not real feedback)
+
+- **Circuit-board designer:** "Your frame sits on my board. Give me a keep-out drawing,
+  and notches for the cables." (W2)
+- **3D-printing engineer:** "Print the last millimetre of the sheet at fine layers, and
+  test ironing on the number-sign test piece first." (W4)
+- **Braille teacher:** "The volume buttons are good: I can turn ten boards down. I still
+  want headphones." (M4)
+- **Repair technician:** "Put spare latching switches in the box, and label the four
+  boards." (W1)
+- **Product-safety engineer:** "Keys and caps are captive, and the cell sits under a slab
+  and charges at 0.5 A with a temperature cut-off. Now make sure the cell you buy is
+  BIS-registered, not an unmarked one." (C2)
+
+---
+
+## 0b. Update v1.1 (history: v2 replaced the sign pillars, the battery cover, the jack and the volume wheel)
 
 **Number signs are now printed as part of the bottom case** (your request).
 - Why they were separate before: the top plate prints face down (touch side on the bed),
@@ -112,6 +232,7 @@ microcontroller choice. The clash check covers parts at rest, not keys and caps 
   the PCBs between every pair of keys, so no span is longer than one key gap (under 25 mm,
   about 0.8 mm in the same pessimistic case). Screws from below clamp each PCB between a
   floor post and a plate tower, and extra posts hold the PCBs up between the screws.
+- *v2: the separate frame now does this job, and the top sheet is a flat plate (section 0).*
 
 **C5. Practice mode can get stuck.** (Logic review)
 - The board waits for all six dots to be down. If a dot switch fails, or the child leaves
@@ -143,6 +264,8 @@ microcontroller choice. The clash check covers parts at rest, not keys and caps 
 
 **M4. Ten talking boards in one classroom is noise.**
 - **Change:** add a 3.5 mm headphone jack. The DFPlayer has line outputs for it.
+- *v2: deferred. The jack as drawn could not silence the speaker (section 0). Volume
+  buttons let a teacher turn boards down in the meantime.*
 
 **M5. Battery life and flat batteries.** (Partly assumed, stress test 4)
 - A 1000-1500 mAh cell gives roughly 10-19 hours of use. Only the DFPlayer's 20 mA
@@ -180,7 +303,7 @@ microcontroller choice. The clash check covers parts at rest, not keys and caps 
 - 43 moving parts means 43 gaps. The board is not water-resistant, and a leaking water
   bottle in a school bag will kill it.
 - **Change:** conformal coating on the PCBs, and the battery in its own walled bay under a
-  cover. The bay is not sealed, and the CAD has no drain holes yet. Decide on drain holes
+  cover (v2: under the frame's slab). The bay is not sealed, and the CAD has no drain holes yet. Decide on drain holes
   after pouring a cup of water on a test board.
 
 ### Minor
@@ -188,9 +311,11 @@ microcontroller choice. The clash check covers parts at rest, not keys and caps 
 - **m1. Braille labels don't help beginners.** The child is still learning Braille. Slider
   positions are marked with 1, 2 or 3 small dimples, and every switch change is spoken.
   (The plate prints face down, so marks on it are dimples, not bumps.)
+  *v2: the marks are now raised bars on the top sheet.*
 - **m2. Power switch placement.** v1 put it in the left edge so it couldn't be knocked
   off. v1.1 moved it back to the top row inside a groove ring (see section 0).
 - **m3. Volume is a thumb wheel in the right edge.** A top knob would add height.
+  *v2: replaced by two volume buttons in the top row.*
 - **m4. The microSD card is inside the case**, so it can't be lost or swapped by children.
 - **m5. Every outside edge is rounded to at least 1 mm, and no screw heads show on the top.**
 - **m6. Child-safety rules.** Toys in India need BIS certification under the Toys Quality
@@ -234,8 +359,9 @@ microcontroller choice. The clash check covers parts at rest, not keys and caps 
 **Product-safety engineer**
 - Battery: cell certification, protection, temperature cut-off, mechanical protection. (C2)
 - Small parts: keys, caps, dots. The flange must survive a hard pull. I computed about
-  770 N in shear for the flange (stress test 3, assumed strength of printed PETG), so the
-  key itself is not the weak point. The dots are. (M7)
+  770 N in shear for the v1 flange, and about 440 N for the thinner v2 flange (stress test
+  4, assumed strength of printed PETG), so the key itself is not the weak point. The dots
+  are. (M7)
 - Heat: PLA is out. (C3)
 
 **3D-printing and manufacturing engineer**
@@ -246,32 +372,35 @@ microcontroller choice. The clash check covers parts at rest, not keys and caps 
 
 ---
 
-## 3. What changed in the final design
+## 3. What changed, concept to v2
 
-| Area | Before | Final |
+| Area | Concept | v2 |
 |---|---|---|
 | Footprint | 290 x 180 mm | 277 x 161 mm (8 mm padding, spacing unchanged) |
-| Thickness | about 30 mm | 12.5 mm case; tops of the keys' dots at 14.2 mm |
-| Learning keys | latching 8.5 mm switches | momentary 6 x 6 mm tactile switches, 260 gf |
-| Practice dots | latching 8.5 mm | latching 5.8 mm, on their own small PCB |
-| CHECK | tactile switch | same, 6 x 6 mm, large dished cap |
-| Material | PLA | PETG for all final parts |
-| Battery | unspecified | new BIS-registered LiPo pouch about 5 x 40 x 60 mm, own bay and cover |
-| Structure | plate on walls | plate ribs rest on the PCBs between every key; screws from below |
-| Printing | one 290 mm part | two halves, or one piece on beds of 280 mm or more |
-| Audio | speaker only | speaker plus a 3.5 mm headphone jack |
-| Power | top slide switch | v1: recessed edge switch. v1.1: captive slider in the top row, groove ring, auto-off after 5 minutes |
-| Volume | top knob | edge thumb wheel |
-| Number sign | on each digit key | v1: separate tile. v1.1: printed on pillars of the bottom case, flush with the surface |
-| Feedback logic | full correction lists | at most 2 corrections, mirror hints, skip with a long CHECK press |
+| Thickness | about 30 mm | 12.5 mm case; tops of the key dots at 14.2 mm |
+| Learning keys | latching 8.5 mm switches | momentary 6 x 6 x 4.3 mm tactile switches, 260 gf |
+| Practice dots | latching 8.5 mm | latching 5.8 mm, 7.3 mm tall (PB-22E60 type); a raised dot is 1.0 mm proud |
+| CHECK | tactile switch | same 6 x 6 mm switch, 20 mm dished cap |
+| Number sign | on each digit key | 4 dots printed on the top sheet (v1: separate tile; v1.1: pillars from the case) |
+| Structure | plate on walls | flat top sheet (printed face up) on a frame (printed upside down) that rests on the boards; screws from below |
+| Material | PLA | PETG for every printed part |
+| Battery | unspecified | BIS-registered LiPo 504060 with protection board, in a walled bay under the frame's slab; 0.5 A charging, 0-45 °C only |
+| Brain | not chosen | Raspberry Pi Pico (24 of 26 pins used) |
+| Printing | one 290 mm part | two halves (largest part 161 mm), or one piece on beds of 280 x 165 mm or more |
+| Audio | speaker | speaker only; headphone jack deferred |
+| Power | top slide switch | captive slider in the top row inside a raised ring, switching a MOSFET; sleep after 5 minutes |
+| Volume | top knob | two buttons: raised bar = quieter, raised cross = louder |
+| Feedback logic | full correction lists | at most 2 corrections, mirror hints, long CHECK press skips |
 
-## 4. Still unknown (must be measured or decided by you)
+## 4. Still unknown (must be measured, tested or decided)
 
-1. The real 5.8 mm latching switch: its latch drop, stem shape and stem size.
-2. Your printer's bed size.
-3. Braille reading force for young children. Test with 160 gf and 260 gf switches.
-4. Whether printed domes pass the fingernail test, or the raster-ball option is needed.
-5. PCB cost for four boards.
-6. Which Braille script the target schools teach first.
-7. The real slide switches, volume pot, charger module and jack (holder sizes).
-8. Which microcontroller board to use.
+1. The real parts you buy: latching switch, tactile switches, slide switches, speaker,
+   charger and battery sizes (README, "Still to measure").
+2. Whether printed dots pass the fingernail test, or the steel-ball option is needed (M7).
+3. How smooth the face-up top sheet comes out, and whether ironing helps (W4).
+4. Braille reading force for young children: test 160 gf and 260 gf switches (M3).
+5. Practice-dot switch life in real use (W1).
+6. The circuit-board layout (W2), its cost, and the total cost per board (W7).
+7. How digits are practised in the single cell (W6).
+8. Which Braille script the target schools teach first (M9).
+9. Your approval of the cut corner on the keys, the pop-up practice dots and CHECK.
