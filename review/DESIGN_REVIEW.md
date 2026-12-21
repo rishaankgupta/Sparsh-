@@ -15,6 +15,53 @@ How to read it:
 
 ---
 
+## 0. Update v1.1: number signs and controls
+
+**Number signs are now printed as part of the bottom case** (your request).
+- Why they were separate before: the top plate prints face down (touch side on the bed),
+  so it needs no supports and comes out smooth. Raised dots can't be printed on the side
+  that lies on the bed.
+- Now: 10 pillars (4.6 x 8.4 mm) rise from the case floor through cut-outs in the digits
+  board and holes in the top plate. The sign is printed on each pillar's top, flush with
+  the board. No extra parts, and a press goes straight to the floor.
+- Costs (assumed, check on the first print):
+  - Height tolerance of about +/-0.3 mm between the sign and the plate, from stacking
+    printed parts and the board thickness. The domes are 0.7 mm tall, so they still stand
+    out.
+  - The domes need fine layers at the top of the case print (variable layer height).
+  - A broken sign dome means reprinting a case half (about 60 g, a few hours), not a
+    small tile.
+  - The digits circuit board needs 10 cut-outs (free on a PCB order).
+- Rejected: printing the plate face up (it would need supports under almost all of it),
+  and a separate top sheet glued to a rib frame (glue joint that can peel, more parts).
+
+**Flaws found in my own v1 controls while answering your question about them:**
+- **F1 (safety): the old push-on slide knob was a choking risk.** It sat on top of the
+  switch lever, stood 4.5 mm above the board and could be pulled off. **Fix:** a captive
+  slider cap with a flange under the plate, like the keys. It stands 0.8 mm proud, and a
+  hard press lands on the switch's steel frame, not its thin lever.
+- **F2: the power switch, volume wheel, USB-C charger, jack and the two modules had no
+  holders, and were not in the clash check.** A screw tower sat exactly where the volume
+  wheel goes, and the USB-C port hit the mode-switch holder. **Fix:** placeholder blocks
+  for every bought part, now in the clash check (0 overlaps at rest), printed holders for
+  the charger, jack and volume pot, a controls board for the sliders, the microcontroller
+  and the DFPlayer, and the conflicting tower moved.
+- **F3: the splice bars were not in the clash check.** Now they are.
+
+**Power slider moved back to the top row** (your original layout), inside a groove ring.
+- Why: the edge switch needed its own holder and wiring, while three sliders on one small
+  board are simpler to build and easier to explain to a child.
+- Cost: it is easier to bump than an edge switch. A press from above lands on the switch
+  frame, and sliding it needs a sideways push over 2 mm. If testing shows children turning
+  it off by accident, move it back to the edge.
+- These slide switches are rated about 0.2-0.5 A in listings, so the power slider must
+  switch a small MOSFET, not the full battery current.
+
+**Still rough:** the volume-pot holder (the pot's body size isn't published), and the
+microcontroller choice. The clash check covers parts at rest, not keys and caps mid-press.
+
+---
+
 ## 1. Findings that would have hurt us later
 
 ### Critical: must change before anything is built
@@ -138,10 +185,11 @@ How to read it:
 
 ### Minor
 
-- **m1. Braille labels don't help beginners.** The child is still learning Braille. Switch
-  positions are marked with 1, 2 or 3 raised bumps, and every switch change is spoken.
-- **m2. The power switch is recessed in the left edge**, so it can't be knocked off by
-  accident.
+- **m1. Braille labels don't help beginners.** The child is still learning Braille. Slider
+  positions are marked with 1, 2 or 3 small dimples, and every switch change is spoken.
+  (The plate prints face down, so marks on it are dimples, not bumps.)
+- **m2. Power switch placement.** v1 put it in the left edge so it couldn't be knocked
+  off. v1.1 moved it back to the top row inside a groove ring (see section 0).
 - **m3. Volume is a thumb wheel in the right edge.** A top knob would add height.
 - **m4. The microSD card is inside the case**, so it can't be lost or swapped by children.
 - **m5. Every outside edge is rounded to at least 1 mm, and no screw heads show on the top.**
@@ -212,8 +260,9 @@ How to read it:
 | Structure | plate on walls | plate ribs rest on the PCBs between every key; screws from below |
 | Printing | one 290 mm part | two halves, or one piece on beds of 280 mm or more |
 | Audio | speaker only | speaker plus a 3.5 mm headphone jack |
-| Power | top slide switch | recessed edge switch, auto-off after 5 minutes |
+| Power | top slide switch | v1: recessed edge switch. v1.1: captive slider in the top row, groove ring, auto-off after 5 minutes |
 | Volume | top knob | edge thumb wheel |
+| Number sign | on each digit key | v1: separate tile. v1.1: printed on pillars of the bottom case, flush with the surface |
 | Feedback logic | full correction lists | at most 2 corrections, mirror hints, skip with a long CHECK press |
 
 ## 4. Still unknown (must be measured or decided by you)
@@ -222,5 +271,7 @@ How to read it:
 2. Your printer's bed size.
 3. Braille reading force for young children. Test with 160 gf and 260 gf switches.
 4. Whether printed domes pass the fingernail test, or the raster-ball option is needed.
-5. PCB cost for three boards.
+5. PCB cost for four boards.
 6. Which Braille script the target schools teach first.
+7. The real slide switches, volume pot, charger module and jack (holder sizes).
+8. Which microcontroller board to use.

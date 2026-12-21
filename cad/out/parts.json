@@ -285,17 +285,6 @@
   ],
   "note": "top up. "
  },
- "number_sign_tile": {
-  "qty": 10,
-  "volume_cm3": 0.34,
-  "grams_petg": 0.4,
-  "size_mm": [
-   5.2,
-   11.0,
-   7.8
-  ],
-  "note": "top up"
- },
  "practice_cap": {
   "qty": 6,
   "volume_cm3": 0.29,
@@ -318,16 +307,16 @@
   ],
   "note": "top up"
  },
- "slide_knob": {
-  "qty": 2,
-  "volume_cm3": 0.13,
+ "slider_cap": {
+  "qty": 3,
+  "volume_cm3": 0.14,
   "grams_petg": 0.2,
   "size_mm": [
    7.0,
-   5.0,
-   4.5
+   7.4,
+   4.0
   ],
-  "note": "top up"
+  "note": "flange down"
  },
  "battery_cover": {
   "qty": 1,
@@ -353,8 +342,8 @@
  },
  "top_plate_left": {
   "qty": 1,
-  "volume_cm3": 69.75,
-  "grams_petg": 88.6,
+  "volume_cm3": 71.52,
+  "grams_petg": 90.8,
   "size_mm": [
    154.2,
    156.6,
@@ -364,8 +353,8 @@
  },
  "top_plate_right": {
   "qty": 1,
-  "volume_cm3": 65.54,
-  "grams_petg": 83.2,
+  "volume_cm3": 66.72,
+  "grams_petg": 84.7,
   "size_mm": [
    118.4,
    156.6,
@@ -375,23 +364,23 @@
  },
  "shell_left": {
   "qty": 1,
-  "volume_cm3": 41.9,
-  "grams_petg": 53.2,
+  "volume_cm3": 50.98,
+  "grams_petg": 64.7,
   "size_mm": [
-   120.0,
+   140.0,
    161.0,
-   12.5
+   13.2
   ],
   "note": "floor down"
  },
  "shell_right": {
   "qty": 1,
-  "volume_cm3": 50.91,
-  "grams_petg": 64.7,
+  "volume_cm3": 47.24,
+  "grams_petg": 60.0,
   "size_mm": [
-   157.0,
+   137.0,
    161.0,
-   12.5
+   13.2
   ],
   "note": "floor down"
  }
